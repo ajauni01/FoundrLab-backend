@@ -1,0 +1,26 @@
+
+services:
+  api:
+    build: .
+    container_name: foundrlab-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DATABASE_URL: "postgresql://foundrlab:secret@db:5432/foundrlab"
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    container_name: foundrlab-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: foundrlab
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: foundrlab
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
